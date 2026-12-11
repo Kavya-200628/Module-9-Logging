@@ -1,0 +1,14 @@
+@InventoryManagement_HostAddress = http://localhost:5090
+
+### Get all inventory items
+GET {{InventoryManagement_HostAddress}}/api/inventory
+Accept: application/json
+
+### Adjust stock (triggers low-stock warning log)
+PATCH {{InventoryManagement_HostAddress}}/api/inventory/2/stock
+Content-Type: application/json
+
+{
+  "quantityDelta": -2,
+  "reason": "Dispatched for customer order"
+}
